@@ -11,8 +11,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Upgrade vulnerable Python dependencies
-RUN pip install --no-cache-dir --force-reinstall setuptools==78.1.1 wheel==0.46.2 jaraco.context==6.1.0
-
+RUN pip install --no-cache-dir --force-reinstall setuptools==84.2.1 wheel==0.46.2 jaraco.context==6.1.0
 COPY . .
 
 # Store the embedding model cache inside the application directory
