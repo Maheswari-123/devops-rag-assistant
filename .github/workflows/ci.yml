@@ -23,6 +23,10 @@ jobs:
       - name: Build Docker image
         run: docker build -t devops-rag-assistant:${{ github.sha }} .
 
+      - name: Verify Python package versions
+        run: |
+          docker run --rm devops-rag-assistant:${{ github.sha }} python -c "import importlib.metadata as m; [print(d.metadata.get('Name'), d.version, d._path) for d in m.distributions() if d.metadata.get('Name','').lower() in {'wheel','jaraco.context','setuptools'}]"
+
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@master
         with:
