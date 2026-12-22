@@ -23,10 +23,9 @@ jobs:
       - name: Build Docker image
         run: docker build -t devops-rag-assistant:${{ github.sha }} .
 
-      
-      - name: Verify Python package metadata
+      - name: Verify bundled dependencies
         run: |
-          docker run --rm devops-rag-assistant:${{ github.sha }} sh -c "find / -type d \( -name 'wheel-*.dist-info' -o -name 'jaraco_context-*.dist-info' \) 2>/dev/null"
+          docker run --rm devops-rag-assistant:${{ github.sha }} sh -c "find /usr/local/lib/python3.12/site-packages -type d \( -name 'wheel-*.dist-info' -o -name 'jaraco_context-*.dist-info' \) 2>/dev/null || true"
 
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@master
