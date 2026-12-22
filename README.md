@@ -1,17 +1,12 @@
 # DevOps RAG Assistant
 
-An AI-powered DevOps troubleshooting assistant built using
-Retrieval-Augmented Generation (RAG).
+An AI-powered DevOps troubleshooting assistant built using Retrieval-Augmented Generation (RAG).
 
-This application answers DevOps-related questions using
-technical troubleshooting documentation (runbooks).
+This application answers DevOps-related questions using technical troubleshooting documentation (runbooks).
 
-It retrieves relevant information from the documentation
-using semantic similarity search and generates answers
-using Google Gemini.
+It retrieves relevant information from the documentation using semantic similarity search and generates answers using Google Gemini.
 
-The application exposes REST API endpoints using FastAPI
-so users can interact with the RAG pipeline.
+The application exposes REST API endpoints using FastAPI so users can interact with the RAG pipeline.
 
 ## Architecture
 
@@ -32,8 +27,6 @@ so users can interact with the RAG pipeline.
 6. Gemini generates an answer based only on the retrieved context.
 7. FastAPI returns the answer along with source document filenames.
 
-
-
 ## Technology Stack
 
 | Technology | Purpose |
@@ -46,8 +39,6 @@ so users can interact with the RAG pipeline.
 | FastAPI | Exposes REST API endpoints |
 | Uvicorn | Runs the FastAPI application |
 | Docker | Containerization configuration |
-
-
 
 ## Local Setup and Installation
 
@@ -105,44 +96,47 @@ uvicorn app:app --reload
 
 Use the interactive Swagger UI to submit DevOps troubleshooting questions.
 
-
-Step 5: Document API endpoints
-Let's show recruiters how to interact with your application.
-
-Add this section at the end of README.md:
 ## API Endpoints
 
 ### 1. Health Check
 
-**Method:** GET
+**Method:** `GET`
 
 **Endpoint:** `/health`
 
 Checks whether the FastAPI application is running.
 
-Response:
+**Response:**
 
 ```json
 {
   "status": "healthy"
 }
+```
 
+### 2. Ask a DevOps Question
 
-2. Ask a DevOps Question
-Method: POST
+**Method:** `POST`
 
-Endpoint: /ask
+**Endpoint:** `/ask`
 
-Request:
+Accepts a DevOps troubleshooting question and returns an answer with source document filenames.
+
+**Request:**
+
+```json
 {
   "question": "Why is my Kubernetes pod in CrashLoopBackOff?"
 }
+```
 
+**Response:**
 
-Response:
+```json
 {
   "answer": "Based on the provided documentation, common causes include application errors, incorrect configuration, missing environment variables, and liveness probe failures.",
   "sources": [
     "docs\\CrashLoopBackOff.md"
   ]
 }
+```
