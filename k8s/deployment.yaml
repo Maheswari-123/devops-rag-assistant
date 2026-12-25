@@ -19,8 +19,8 @@ spec:
     spec:
       containers:
         - name: rag-assistant
-          image: devops-rag-assistant:latest
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/maheswari-123/devops-rag-assistant:latest
+          imagePullPolicy: Always
 
           ports:
             - containerPort: 8000

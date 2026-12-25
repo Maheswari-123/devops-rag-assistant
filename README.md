@@ -52,6 +52,7 @@ The application retrieves relevant information from DevOps troubleshooting runbo
 - Container image publishing to GHCR.
 - Kubernetes Deployment and ClusterIP Service.
 - Kubernetes startup, liveness and readiness probes.
+- CPU and memory resource requests and limits.
 - Kubernetes Secret for Gemini API key management.
 
 ## Troubleshooting Documentation
@@ -74,7 +75,7 @@ The application currently uses the following Markdown runbooks:
 
 ### Example API Request
 
-`POST /ask`
+**POST /ask**
 
 ```json
 {
@@ -108,76 +109,4 @@ GitHub Actions automates the following stages:
 
 The application was successfully deployed and tested on a local Kubernetes cluster created using K3d in GitHub Codespaces.
 
-Kubernetes resources:
-
-- Deployment
-- ClusterIP Service
-- Secret
-- Startup Probe
-- Liveness Probe
-- Readiness Probe
-- CPU and memory requests and limits
-
-### Deployment Verification
-
-The following validations were completed successfully:
-
-- Kubernetes node reached `Ready` status.
-- Application container reached `Running` and `Ready`.
-- Kubernetes Service exposed the application on port `8000`.
-- `/health` endpoint returned HTTP 200.
-- `/ask` endpoint successfully generated a troubleshooting response with the relevant source document.
-
-**Note:** This project was deployed on K3s using K3d for Kubernetes practice. It was not deployed to AWS EKS.
-
-## Security Practices
-
-- Gemini API key stored outside source code.
-- `.env` and Kubernetes secret manifest excluded from Git.
-- Kubernetes Secret used to inject the API key into the container.
-- Docker container runs as a non-root user.
-- Trivy used to scan container images for HIGH and CRITICAL vulnerabilities.
-
-## Repository Structure
-
-```text
-devops-rag-assistant/
-│
-├── docs/
-│   ├── CrashLoopBackOff.md
-│   ├── EKS-Networking.md
-│   ├── ImagePullBackOff.md
-│   ├── Jenkins-Pipeline-Failures.md
-│   └── Terraform-State-Lock.md
-│
-├── k8s/
-│   ├── deployment.yaml
-│   └── service.yaml
-│
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
-├── app.py
-├── ingest.py
-├── query.py
-├── requirements.txt
-├── Dockerfile
-├── .dockerignore
-├── .gitignore
-└── README.md
-```
-
-## Future Enhancements
-
-- Deploy the application to AWS EKS.
-- Implement monitoring using Prometheus and Grafana.
-- Add automated integration tests.
-- Improve API error handling and dependency health checks.
-- Implement GitOps-based deployment using Argo CD.
-
-## Author
-
-**DevOps / CloudOps Engineer**
-
-[GitHub Repository](https://github.com/Maheswari-123/devops-rag-assistant)
+### Kubernetes
